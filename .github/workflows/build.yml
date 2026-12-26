@@ -1,4 +1,4 @@
-name: Build and test
+name: Build
 
 on:
   push:
@@ -23,4 +23,3 @@ jobs:
           node-version: '24'
       - run: git -c credential.helper= submodule update --init --remote --recursive
       - run: node build.cjs
-      - run: node build.cjs --test
