@@ -198,7 +198,7 @@ Public Module Worker
                     If (DateTime.UtcNow - LastProgress).TotalMilliseconds >= 300 Then
                         LastProgress = DateTime.UtcNow
                         SaveResume(file, downloader)
-                        Dim doneBytes As Long = Math.Min(total, downloaded + downloader.TotalProgress)
+                        Dim doneBytes As Long = Math.Min(total, downloaded + downloader.CurrentFileProgress)
                         Emit(New With {.status = If(Paused, "paused", "downloading"), .downloaded = doneBytes, .total = total,
                             .percent = If(total > 0, Math.Min(99.0, CDbl(doneBytes) / total * 100), 0),
                             .speed = downloader.DownloadSpeed, .currentFile = file.Relative, .filesCompleted = completed, .filesTotal = files.Count})
